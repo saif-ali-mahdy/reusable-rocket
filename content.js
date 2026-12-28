@@ -39,19 +39,23 @@ window.CONTENT = {
       { value: "99.5 t", label: "payload in the flight shown here" },
       { value: "5 to 10 m", label: "landing distance from the target" }
     ],
-    problemsTitle: "Problems I had to solve",
+    problemsTitle: "The main problems",
     problems: [
-      { name: "Heat during re-entry", text: "The rocket comes back very fast and gets very hot. I had to spend some fuel to slow it down on the way in." },
-      { name: "Keeping enough fuel to land", text: "Fuel used on the way back is fuel I can't use for landing. So I learned to use drag to slow down and steer toward the target, which costs no fuel." },
-      { name: "Landing on the right spot", text: "Coming back from orbit and landing within 10 metres of a target is very hard. It took me a lot of time and testing to understand." }
+      { name: "The heat shield can melt", text: "Heating rises very quickly with speed. I hold the ship at a high angle to the airflow, which increases drag, so it slows down high up where the air is thin and the heating is lower. The booster also spends some fuel to slow down before it reaches thick air." },
+      { name: "Keeping enough fuel to land", text: "Fuel is limited, and some has to be left for the hover and the landing. I let drag do as much of the slowing and steering as possible, because it costs no fuel." },
+      { name: "Every payload changes the flight", text: "Lifting 250 tonnes to orbit takes far more fuel than lifting 10, and that changes everything after it. I wrote the program around the payload weight, so the burns, the glide and the landing adjust to it." },
+      { name: "Knowing where it will come down", text: "I had to research orbits and coordinate systems, then program a small simulation that predicts the path down to the point of impact. The program compares that point with the target and uses the difference to correct the flight." },
+      { name: "Stopping the engines at the right moment", text: "With all 35 engines firing, a very small delay moves the landing point a long way. So the booster finishes its return burn on only five engines, which makes the error much smaller." }
     ],
+    problemsMore: "There were many more. If you want to talk about any of them, get in touch.",
     learnedTitle: "What I learned",
     learned: [
-      "How to program PID control",
-      "How flaps and aerodynamics can steer a vehicle without engines",
-      "How to choose the mass, engines, thrust and fuel for a mission",
-      "How a small input can change the whole flight",
-      "How to find a problem, fix it and test again"
+      { name: "Vectors", text: "Using position, velocity and direction vectors in a program, to know where the rocket is, where it is going and where to point it." },
+      { name: "3D coordinates", text: "Working with x, y, z positions measured from the centre of the planet, and with local north, east and up, and changing from one to the other." },
+      { name: "Control systems", text: "Programming PID control, and guiding a vehicle to a target by correcting its error again and again." },
+      { name: "Aerodynamics", text: "Using lift and drag on purpose: gliding further, braking, and steering with the flaps, especially during re-entry." },
+      { name: "Flight physics", text: "How gravity, thrust, mass and orbits work together, and how much fuel a mission needs." },
+      { name: "Testing", text: "A small input can change the whole flight. I learned to find the cause, fix it and fly again." }
     ],
     nextTitle: "What comes next",
     next: "I want to remove the landing legs and build a better hover control, so the rocket can be caught in mid-air.",
@@ -272,6 +276,15 @@ window.CONTENT = {
       text: "Thrust has a momentum part and a pressure part. From the sea-level readings the booster nozzle's exit area comes out as 0.715 m². Setting the outside pressure to zero then predicts the vacuum thrust.",
       tex: tex`\begin{aligned}T&=\dot m\,v_e+(p_e-p_a)A_e\;\Rightarrow\; A_e=\frac{4003-3763}{435-99.8}=0.715\ \text{m}^2\\[6pt]T_{vac}&=3763+435\times0.715=4074\ \text{kN}\end{aligned}` }
   ],
+
+  contact: {
+    title: "Connect with me",
+    text: "If you have a question about this project or want to discuss any part of it, send me an email.",
+    emails: [
+      { label: "Personal email", address: "saif.mechx@gmail.com" },
+      { label: "University email", address: "saif.ali23031@coeng.uobaghdad.edu.iq" }
+    ]
+  },
 
   method: {
     title: "How this was made",

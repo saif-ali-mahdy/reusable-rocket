@@ -55,7 +55,8 @@ nav a{text-decoration:none;font-size:15px}
 .story p{color:var(--soft);margin-top:6px}
 .prob{margin-top:22px}
 .story ul{margin:16px 0 0;padding:0;list-style:none}
-.story li{padding:10px 0;border-top:1px solid var(--line)}
+.story li{padding:14px 0 16px;border-top:1px solid var(--line)}
+.story .more{margin-top:24px;color:var(--ink)}
 .story ul+h3{margin-top:34px}.story h3+p{margin-top:12px}
 .rec{margin-top:clamp(32px,4vw,48px);padding-top:18px;border-top:1px solid var(--line);max-width:none;font-weight:600}
 @media(max-width:820px){#about .facts{grid-template-columns:1fr 1fr}.story{grid-template-columns:1fr}}
@@ -168,6 +169,14 @@ dialog button{position:absolute;right:10px;top:10px;background:#000;border:1px s
 .note:first-of-type{margin-top:36px}
 .note .eq{border:0;padding:14px 0 0;margin-top:6px}
 @media(max-width:820px){.note{grid-template-columns:1fr}}
+
+/* contact */
+.mail{margin:32px 0 0}
+.mail div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:4px 24px;align-items:baseline;padding:10px 0;border-top:1px solid #5f86c6}
+.mail dt{color:#d7e4fa;font-size:16px}
+.mail dd{margin:0;font-size:clamp(17px,1.9vw,24px);font-weight:600;overflow-wrap:anywhere}
+.mail a{display:inline-block;padding:8px 0}
+@media(max-width:720px){.mail div{grid-template-columns:1fr}}
 
 /* method and footer */
 .how{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px clamp(28px,5vw,72px);margin-top:32px}

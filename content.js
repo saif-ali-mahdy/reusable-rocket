@@ -11,9 +11,10 @@ const tex = String.raw;
 window.CONTENT = {
 
   author: {
-    name: "",            // your name, shown at the top and in the footer
+    name: "Saif Ali",    // your name, shown at the top and in the footer
     role: "",            // for example: "Aerospace engineering applicant"
-    links: []            // for example: [{label:"LinkedIn", url:"https://www.linkedin.com/in/..."}]
+    links: [{ label: "LinkedIn", url: "https://www.linkedin.com/in/saif-ali-mech" }],
+    copyright: "© 2026 Saif Ali. All rights reserved."
   },
 
   hero: {
@@ -26,6 +27,35 @@ window.CONTENT = {
       { value: "Mach 9.2", label: "at re-entry" },
       { value: "2 of 2", label: "stages land upright" }
     ]
+  },
+
+  about: {
+    title: "About this project",
+    text: "This is a fully reusable rocket that I designed and programmed myself. Its job is to carry up to 250 tonnes to orbit, then bring both stages back to land.",
+    more: "I built it to learn. I calculated the weight, the number of engines, the thrust and the fuel, then programmed the flight step by step. I worked from public information such as books, used dynamics and physics equations, and flew a lot of test flights.",
+    facts: [
+      { value: "3 to 4 months", label: "of work, between 2024 and 2025" },
+      { value: "250 t", label: "maximum payload to orbit" },
+      { value: "99.5 t", label: "payload in the flight shown here" },
+      { value: "5 to 10 m", label: "landing distance from the target" }
+    ],
+    problemsTitle: "Problems I had to solve",
+    problems: [
+      { name: "Heat during re-entry", text: "The rocket comes back very fast and gets very hot. I had to spend some fuel to slow it down on the way in." },
+      { name: "Keeping enough fuel to land", text: "Fuel used on the way back is fuel I can't use for landing. So I learned to use drag to slow down and steer toward the target, which costs no fuel." },
+      { name: "Landing on the right spot", text: "Coming back from orbit and landing within 10 metres of a target is very hard. It took me a lot of time and testing to understand." }
+    ],
+    learnedTitle: "What I learned",
+    learned: [
+      "How to program PID control",
+      "How flaps and aerodynamics can steer a vehicle without engines",
+      "How to choose the mass, engines, thrust and fuel for a mission",
+      "How a small input can change the whole flight",
+      "How to find a problem, fix it and test again"
+    ],
+    nextTitle: "What comes next",
+    next: "I want to remove the landing legs and build a better hover control, so the rocket can be caught in mid-air.",
+    videos: "I recorded all the flight videos on this page myself, inside the simulation."
   },
 
   map: {

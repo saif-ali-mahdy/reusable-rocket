@@ -171,8 +171,12 @@ const c = i => 'chapters.' + i;
 const media = id => `media/${id}`;
 $('#app').innerHTML = `
 <header class="hero" id="top"><video muted playsinline loop autoplay preload="auto" poster="media/hero.jpg" src="media/hero.mp4" aria-label="Rocket lifting off through smoke"></video>
- <div class="copy"><div>${C.author.name || EDIT ? `<p class="by" style="margin-top:0">${t('span', 'author.name')}${C.author.role || EDIT ? ', ' + t('span', 'author.role') : ''}</p>` : ''}${t('h1', 'hero.title')}${t('p', 'hero.text')}
+ <div class="copy"><div>${C.author.name || EDIT ? `<p class="by" style="margin-top:0">${t('span', 'author.name')}${C.author.role || EDIT ? ', ' + t('span', 'author.role') : ''}${C.author.links.map(l => `<a href="${esc(l.url)}">${esc(l.label)}</a>`).join('')}</p>` : ''}${t('h1', 'hero.title')}${t('p', 'hero.text')}
  <dl class="stats num">${C.hero.stats.map((s, i) => `<div>${t('dt', `hero.stats.${i}.label`)}${t('dd', `hero.stats.${i}.value`)}</div>`).join('')}</dl></div></div></header>
+<section class="band" id="about"><div class="in">${t('h2', 'about.title')}${t('p', 'about.text', 'lead')}${t('p', 'about.more', 'lead')}
+ <dl class="facts num">${C.about.facts.map((s, i) => `<div>${t('dt', `about.facts.${i}.label`)}${t('dd', `about.facts.${i}.value`)}</div>`).join('')}</dl>
+ <div class="story"><div>${t('h3', 'about.problemsTitle')}${C.about.problems.map((q, i) => `<div class="prob">${t('h4', `about.problems.${i}.name`)}${t('p', `about.problems.${i}.text`)}</div>`).join('')}</div>
+ <div>${t('h3', 'about.learnedTitle')}<ul>${C.about.learned.map((q, i) => t('li', `about.learned.${i}`)).join('')}</ul>${t('h3', 'about.nextTitle')}${t('p', 'about.next')}</div></div>${t('p', 'about.videos', 'rec')}</div></section>
 <section class="band sky" id="map"><div class="in">${t('h2', 'map.title')}${t('p', 'map.text', 'lead')}<div id="mapfig">${missionMap()}</div></div></section>
 <section class="band film" id="film"><div class="in">${t('h2', 'film.title')}${t('p', 'film.text', 'lead')}<video controls playsinline preload="none" poster="media/film.jpg" src="media/film.mp4"></video></div></section>
 <section class="band" id="vehicle"><div class="in">${t('h2', 'vehicle.title')}${t('p', 'vehicle.text', 'lead')}<div class="stack scroll">${vehicle().replace('<svg ', '<svg style="min-width:780px" ')}</div>
@@ -193,7 +197,7 @@ $('#app').innerHTML = `
 <section class="band" id="checks"><div class="in">${t('h2', 'checks.title')}${t('p', 'checks.text', 'lead')}<div class="chk head"><div></div><div>Predicted</div><div>Measured</div><div>Difference</div></div>${C.checks.rows.map((q, i) => { const p = `checks.rows.${i}.`; return `<div class="chk num"><div>${t('h4', p + 'what')}${t('p', p + 'how')}</div>${t('div', p + 'pred', 'v')}${t('div', p + 'meas', 'v')}${t('div', p + 'diff', 'd')}</div>`; }).join('')}</div></section>
 <section class="band maths" id="maths"><div class="in">${t('h2', 'notesTitle')}${t('p', 'notesText', 'lead')}${C.notes.map((q, i) => `<div class="note">${t('h3', `notes.${i}.title`)}<div>${t('p', `notes.${i}.text`)}${eq(`notes.${i}.tex`)}${EDIT ? `<button class="btn" data-del="${i}">Remove this note</button>` : ''}</div></div>`).join('')}${EDIT ? '<button class="btn" id="addnote">Add a note</button>' : ''}</div></section>
 <section class="band" id="method"><div class="in">${t('h2', 'method.title')}<div class="how">${C.method.items.map((q, i) => `<div>${t('h4', `method.items.${i}.name`)}${t('p', `method.items.${i}.text`)}</div>`).join('')}</div></div></section>
-<footer><div class="in"><div>${esc(C.author.name || C.hero.title)}</div><div>${C.author.links.map(l => `<a href="${esc(l.url)}">${esc(l.label)}</a>`).join('')}<a href="#top" style="margin:0">Back to top</a></div></div></footer>
+<footer><div class="in">${t('div', 'author.copyright')}<div>${C.author.links.map(l => `<a href="${esc(l.url)}">${esc(l.label)}</a>`).join('')}<a href="#top" style="margin:0">Back to top</a></div></div></footer>
 <dialog id="dlg"><button>Close</button><video controls loop muted playsinline></video></dialog>`;
 
 /* ---------- graphs and clips ---------- */

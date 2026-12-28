@@ -289,7 +289,7 @@ window.CONTENT = {
   method: {
     title: "How this was made",
     items: [
-      { name: "Simulation", text: "Built and flown in Juno: New Origins, a real-time physics simulator. The planet is Droo, with a radius of 1,274.5 km and a surface gravity of 9.79 m/s²." },
+      { name: "Simulation", text: "Built and flown in a real-time physics simulation. The planet is Droo, with a radius of 1,274.5 km and a surface gravity of 9.79 m/s²." },
       { name: "Flight software", text: "Two programs written in Vizzy, the simulator's block language, one on each stage. The impact predictor is a two-body orbital routine with its own documentation inside the program, connected here to the deorbit cutoff and the flap schedule." },
       { name: "Data", text: "Every graph uses values read once per second from the simulator's own instruments in the recordings. Dynamic pressure, ideal speed and the heating estimate are calculated from those readings." },
       { name: "Footage", text: "The clips come from several test flights of the same design, with the original sound removed. The booster landing was recorded on a separate flight with an earlier engine tune, and parts of the re-entry and descent ran at two to three times normal speed." }
